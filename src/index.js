@@ -43,7 +43,9 @@ app.cosmosDB('ChangeFeed', {
     maxItemsPerInvocation: 1,
 
     handler(documents) {
-        console.dir(documents)
+        //@ts-expect-error
+        const minimalDocuments = documents.map(d => ({ partitionKey: d.partitionKey, id: d.id }))
+        console.log(JSON.stringify(minimalDocuments))
     }
 })
 
